@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bricolage Grotesque — display/headings */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Satoshi — body */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Background: deep navy/indigo */
+    --background: 0.10 0.02 265;
+    --foreground: 0.95 0.01 90;
+
+    /* Card: slightly lighter navy */
+    --card: 0.14 0.025 265;
+    --card-foreground: 0.95 0.01 90;
+
+    /* Popover */
+    --popover: 0.16 0.025 265;
+    --popover-foreground: 0.95 0.01 90;
+
+    /* Primary: Saffron/Orange */
+    --primary: 0.72 0.18 42;
+    --primary-foreground: 0.10 0.02 265;
+
+    /* Secondary: muted navy */
+    --secondary: 0.18 0.02 265;
+    --secondary-foreground: 0.85 0.01 90;
+
+    /* Muted */
+    --muted: 0.16 0.018 265;
+    --muted-foreground: 0.55 0.015 265;
+
+    /* Accent: emerald green */
+    --accent: 0.65 0.18 160;
+    --accent-foreground: 0.10 0.02 265;
+
+    /* Destructive */
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    /* Border */
+    --border: 0.22 0.018 265;
+    --input: 0.20 0.018 265;
+    --ring: 0.72 0.18 42;
+
+    /* Charts — India-inspired palette */
+    --chart-1: 0.72 0.18 42;
+    --chart-2: 0.65 0.18 160;
+    --chart-3: 0.60 0.15 225;
+    --chart-4: 0.68 0.20 310;
+    --chart-5: 0.65 0.18 25;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.02 265;
+    --sidebar-foreground: 0.95 0.01 90;
+    --sidebar-primary: 0.72 0.18 42;
+    --sidebar-primary-foreground: 0.10 0.02 265;
+    --sidebar-accent: 0.18 0.02 265;
+    --sidebar-accent-foreground: 0.95 0.01 90;
+    --sidebar-border: 0.22 0.018 265;
+    --sidebar-ring: 0.72 0.18 42;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  /* Saffron-orange gradient */
+  .gradient-gold {
+    background: linear-gradient(135deg, oklch(0.72 0.18 42), oklch(0.60 0.20 28));
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.78 0.20 42), oklch(0.88 0.14 55));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: oklch(0.14 0.025 265 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.28 0.020 265 / 0.5);
+  }
+
+  /* India-inspired mesh: saffron + blue */
+  .mesh-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, oklch(0.72 0.18 42 / 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, oklch(0.60 0.15 225 / 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 60% 30%, oklch(0.65 0.18 160 / 0.03) 0%, transparent 50%),
+      oklch(0.10 0.02 265);
+  }
+
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
